@@ -5,8 +5,8 @@ class_name CoinSpawner
 @export var coin_scene: PackedScene
 @export var cat_player: CharacterBody2D
 @export var spawn_offset_x: float = 500.0
-@export var coin_count_per_spawn: int = 5 # ← сколько монеток падает за раз
-@export var BUTTERFLIES_THRESHOLD: int = 5 # ← сколько бабочек надо собрать
+@export var coin_count_per_spawn: int = 20 # ← сколько монеток падает за раз
+@export var BUTTERFLIES_THRESHOLD: int = 20 # ← сколько бабочек надо собрать
 
 var _last_spawned_at: int = 0
 
