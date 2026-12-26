@@ -49,10 +49,11 @@ func _on_authors_pressed() -> void:
 	_change_scene(AUTHORS_PATH)
 
 func _change_scene(scene_path: String) -> void:
-	if not FileAccess.file_exists(scene_path):
-		push_error("MainMenu: файл сцены не найден — %s" % scene_path)
+	# Проверяем сцену через ResourceLoader.
+	# Это корректно работает и в редакторе, и в экспортированной игре.
+	if not ResourceLoader.exists(scene_path):
+		push_error("MainMenu: ресурс сцены не найден — %s" % scene_path)
 		return
 	
-	var error: int = get_tree().change_scene_to_file(scene_path)
-	if error != OK:
-		push_error("MainMenu: ошибка смены сцены, код %d" % error)
+	# Безопасная отложенная смена сцены
+	get_tree().call_deferred("change_scene_to_file", scene_path)

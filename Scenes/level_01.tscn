@@ -24,6 +24,7 @@ radius = 24.0
 height = 474.0
 
 [sub_resource type="AudioStreamPlaylist" id="AudioStreamPlaylist_xrivr"]
+shuffle = true
 stream_count = 6
 stream_0 = ExtResource("6_cs32c")
 stream_1 = ExtResource("7_rmyfx")
